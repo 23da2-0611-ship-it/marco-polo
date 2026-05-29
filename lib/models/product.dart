@@ -1,0 +1,158 @@
+class Product {
+  final String id;
+  final String name;
+  final double price;
+  final double? originalPrice;
+  final String category;
+  final String imageUrl;
+  final String description;
+  final String? badge;
+  final String colorName;
+  final List<String> sizes;
+  final List<String> colorHexes;
+
+  const Product({
+    required this.id,
+    required this.name,
+    required this.price,
+    this.originalPrice,
+    required this.category,
+    required this.imageUrl,
+    required this.description,
+    this.badge,
+    required this.colorName,
+    required this.sizes,
+    required this.colorHexes,
+  });
+}
+
+const List<Product> demoProducts = [
+  Product(
+    id: 'mauve_coat',
+    name: 'Sculpted Mauve Coat',
+    price: 420.0,
+    category: 'Outerwear',
+    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDhG9H4aG54q3GA0MvuK53Ym9iMgIUJPOlkiF6FkH3Ug6J6u9X2Q6DA_HUjuIqEEZLfeI71sSFPRfSqWTLqOFIZ_-DDyqxSbV-K9ryuRWmvyCtboqV6YTy7pexYZ5NqvtEYvPme5GbN2G23OSJ3L6zXQHbH06VEEDXsE3SMGzJWUMvTSiYQXXtpIVCysaheaE1I-6Lw1wRk2mVQmP0toOU_Na9mmfVsv3wJqeag4V6quxdf0uzNMJo-2_HozeF_QfnJvPblXQPMzf4',
+    description: 'A beautiful tailored outerwear piece crafted from high-end double-faced wool, adding structure and sophistication to any silhouette.',
+    badge: 'New In',
+    colorName: 'Mauve Noir',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    colorHexes: ['#715363', '#3F3D56'],
+  ),
+  Product(
+    id: 'silk_trousers_pleated',
+    name: 'Pleated Silk Trousers',
+    price: 285.0,
+    category: 'Bottoms',
+    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDczfyurPpvCteXGexqiPoVxDa142JqLOye9dS7DXEkgJdXXsxsRT-G2RHVr_zs59XA7BwcdGIBACSZhwVyJ9pcBUwX1RsifkQ3aLmnXei3elei_f5M8E0YAvPeTKTaMCd2v3Eiz02ixFSzJl0HemKR_HoO3QrKCNN-w-ynP0Z9BVx1QZ0iRjVsnSi5TGJphr_ECGS5OB3Cmmou-Qt0NDdSzxnPFpKy-0a2atW8ZdVLSMl9QZsBaGZALNgWF3Xz5St7mjJ1xrLZYUM',
+    description: 'Flowing pleated trousers in a lightweight silk satin fabric, tailored for a relaxed yet commanding formal aesthetic.',
+    colorName: 'Muted Plum',
+    sizes: ['XS', 'S', 'M', 'L'],
+    colorHexes: ['#5E5B76', '#1A1C1C'],
+  ),
+  Product(
+    id: 'bucket_bag',
+    name: 'The Bucket Bag',
+    price: 350.0,
+    category: 'Bags',
+    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCYC03HBOIBkiU2pzVGSwiKKAng39-nEQ3tTpN7Rvp_SlnFXUW9BdvXiGBvikqFhi7BhMwtk7fL8Q8bv133viVJ9u_7YhBt6evGVJUTi0-R43YczBDlN7I6HHvsFGzy18zjlsKJdkEom6PX_l84J_WG0lA7PSunjJCQCxOneCCkkCllWCxXDr9cgRKzmJ18_IstAoMpekzvyxGzboF0gVpeE2e_rA1WlMScP25vJOfE4s9xGJJLjBPu0HgmjgCl-kVLTbzadd1Hfi8',
+    description: 'A structural bucket silhouette crafted from hand-burnished luxury calfskin with custom minimalist gold hardware.',
+    badge: 'Limited',
+    colorName: 'Plum Amber',
+    sizes: ['One Size'],
+    colorHexes: ['#3F3D56', '#D1C3C8'],
+  ),
+  Product(
+    id: 'organza_blouse',
+    name: 'Organza Layered Blouse',
+    price: 195.0,
+    category: 'Tops',
+    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuC27-XYrXeE_awIFwXjpopoprKPaCltbRX3GML-mgTPzB27bBlaigJl0x8yWasocFJyVYhhSC2XSQ1EgMGXekdYrze2AX6lUjK1xncnb_QrCZBDqkVQjKifimmsc1C1XJWVJyMnLPHtuRvzg8DOe9XFdO_qBcSalqCCRoJmYvFizL1cHE866Ftlw3jApo_p2YnOFZE4hUHlwsWM-FlrMMRrmIz29DsCNGDMZfMAe84zZmtEIAd2I9SOs9XwhkUDKi8FOK-LhAre2YE',
+    description: 'Ethereal sheer blouse utilizing double-layer organza panels, complete with intricate tonal floral embroidery details.',
+    colorName: 'Soft Alabaster',
+    sizes: ['XS', 'S', 'M', 'L'],
+    colorHexes: ['#F3F3F4', '#E2BCCF'],
+  ),
+  Product(
+    id: 'linen_trench',
+    name: 'Minimalist Linen Trench',
+    price: 245.0,
+    category: 'Outerwear',
+    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDhD1QfgeoUClnDhKqs2cD8lp2rs9Jm_KaUezxjhLHSmeAfIiBy-gBVkFk4UeTG5QFIwVOob-yHwWkv4lrofHKkDvC-sQ2n5CClz4yKdDJTYcGbxLwaxEd3OqHqDcoC8RST4Og6Gx6sJkR04UjqZkO-Gk8gzH7OQLd1yQPW5t9jY90ZQy2WMaW9DK6YDLsXOH__gkspXpfnF5mQEhN8019UKkLSmC_J67gi59Rxur3NTIzgedDYFtN5dZdoMMeXJ9-QVkFuqlOAa_M',
+    description: 'Lightweight linen blend duster featuring clean visual architecture, a double-breasted closure, and a detachable tie belt.',
+    badge: 'New In',
+    colorName: 'Sand Beige',
+    sizes: ['S', 'M', 'L', 'XL'],
+    colorHexes: ['#D1C3C8', '#3F3D56'],
+  ),
+  Product(
+    id: 'silk_blazer',
+    name: 'Structured Silk Blazer',
+    price: 310.0,
+    category: 'Outerwear',
+    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCjKpbecHfJ7NZqHxbw8e9jhDfSFcSf_zdcUmeikZSw3LmEwkwrKIT-kKi9ZOg7PWIVwR3KTfJI_oHy2eXIC7s-7V2VkiuKX_-kPaeQ8zkKKedVQ1Bl3Kd46CZbF4F3_LX8pL7dIFcKnZ0OgJU2fS3AGASTFr_hYihbwtHJ3xj3jNSxmkELTXOVL8TkxT_WQRz_7l_Uedxa7C42GVDxajc_LX4pdp0ZPjgM0KClOGomwohiA824wL8Gzn0KgQMll8J-SBPWq0U7WTM',
+    description: 'Sharp lines meet opulent materials. Features customized wide lapels and a hidden single-button placket.',
+    colorName: 'Plum Noir',
+    sizes: ['XS', 'S', 'M', 'L'],
+    colorHexes: ['#5E5B76', '#715363'],
+  ),
+  Product(
+    id: 'cashmere_knit',
+    name: 'Cashmere Blend Knit',
+    price: 180.0,
+    originalPrice: 225.0,
+    category: 'Knitwear',
+    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDyaynUajNmFboJQy1Zdyuxp3yw-O0tpA2jPcdyGeSzXTAyDtQQGLr6bSqerBJI3Z7iR7D8i3A3WVulJmNvk3Ei_fulJNGFnxS9d_masbaaCjYAhgLxvWQvn0lRJ8FeJif6kkxdqSpNcaIlqVGvjw5zUv6MeFmy-Bm8GTeifHkpQSX8seYBzvLz0eRSkSRbMDrvrZgzgVi4f4Js4-2vaoBA0hrW8Zs6k6PQ3icXRH56oO_yGWxEBykFqAsMvUoZiwOIi9FFtBtKRe8',
+    description: 'Incredibly cozy sweater knitted in small batches from organic Mongolian cashmere and silk threads for the ultimate touch of softness.',
+    badge: '20% Off',
+    colorName: 'Soft Lavender',
+    sizes: ['S', 'M', 'L'],
+    colorHexes: ['#E2BCCF', '#F9F9F9'],
+  ),
+  Product(
+    id: 'leather_tote',
+    name: 'Signature Leather Tote',
+    price: 450.0,
+    category: 'Accessories',
+    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDm7pQm4W6gmNrFLetTdt_VRMTaoR_oURB40fiZS88HefJtl-HY-X1TpfXBsIb4qbPbDcPf3IEfN8a6huvElLFodzyixw5-AmM-wWQvWTTg1CbJ3cBTyEFCUbQKAznmwfiH3cKJEYvDvg0A-ETlxHJv5TYgNe3IhB1byxin6VQcSBWoCBiUAS9GSz-nYOXIY2156J0i69Zgm6K37AN5N0BaEHW5UokN7Aswwrb38pJDVaelRI7h3iG-1zPzHPmMUwDI3m1bfTqqO9k',
+    description: 'Expertly assembled premium grain leather carryall bag featuring dual top straps and a secure magnetic central latch.',
+    colorName: 'Deep Espresso',
+    sizes: ['One Size'],
+    colorHexes: ['#1A1C1C', '#5E5B76'],
+  ),
+  Product(
+    id: 'serene_coat',
+    name: 'The Serene Drape Coat',
+    price: 450.0,
+    originalPrice: 580.0,
+    category: 'Outerwear',
+    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBKas4Je7qC_dpv7CvaPz7p-MfOYoIjTBWL9JTlflL_jIU9aD-knI84MEqSJZHqdBfL3X0zkXTaS4ZwG5oezfqBNyoyRMTXzr1ygESHLjtZBoumQRtTammrKzeHBgyOrDjSdR8I0makab33qCcskJx9PRYXHgvB1GEod4DYXxqFqipiY0VGi_AWZH07xnRzGPxS7sNGxSYB4jqD14kJzveUkSzL5DqlIgu95XgkzmSNZaVmMnUGuHyXeKNagCifRuMl3l1ACocXr6w',
+    description: 'Expertly tailored from a premium double-faced cashmere blend, the Serene Drape Coat offers a relaxed yet refined silhouette. Featuring dropped shoulders and an elegant waist-cinching belt, it is the quintessential layering piece for transitional weather.',
+    badge: 'NEW IN',
+    colorName: 'Soft Mauve',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    colorHexes: ['#E2BCCF', '#3F3D56', '#DADADA'],
+  ),
+  Product(
+    id: 'wool_trousers',
+    name: 'Pleated Wool Trousers',
+    price: 195.0,
+    category: 'Bottoms',
+    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDfLMDKhc17IjzEvmSlUBgK8moFz4aYsncOCVYBAHPgoTgmXk5LeqMXCrhMhQV6stkC-IVC7AwAdwKy0iX6HKrPTQw7hU0EYH7dLYLd83g5Fv8sF6Z5yNycjOocWHcMwvVv8xjhFwG0guqnQcKR6P-vAX88nu51cbjrSkLYXjxz-Zjr0y2yNM0KrCfm1KBNKq9MMRNP_pXtoIiIgEeu-J2Zcs0aiVl79MY_c9Cfv-_0d2L1KbuUuguVV_hdu1vH1G1yrTLGmvjmLFA',
+    description: 'Tailored high-rise trousers made from warm merino wool flannel, featuring dual side pockets and a classic creased leg.',
+    colorName: 'Ivory Mist',
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    colorHexes: ['#FFFFFF', '#F3F3F4'],
+  ),
+  Product(
+    id: 'burnished_loafers',
+    name: 'Hand-Burnished Loafers',
+    price: 285.0,
+    category: 'Footwear',
+    imageUrl: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA393dsK1VgvzVB6GCQCQb1zDbazm1jw2BETNKTlFNVm1jL0SFWiowTnu89p9PccaO5yqgmA2ca8f61eNEAoCU3Xej-HxSuoM6K3XkRv_f1HtOTZ640eoRx4Y6EmHie4PtwM5ppf39bvcjdnc5G6RY4MD8VMAukbqcDOT0wYZbfUZqU0OaE8wD8Ws54Ct58oOSatoM6ykvFyVhOj5Qem7Cn5K2w5UgpmAPz1zc-VNUDl907rLWMJp-3OO1Qju6kuIP58glHRSt4854',
+    description: 'Classic penny loafers individually hand-dyed by skilled leather artisans. Features padded insoles for unmatched daily comfort.',
+    colorName: 'Classic Tan',
+    sizes: ['38', '39', '40', '41', '42'],
+    colorHexes: ['#C5A059', '#1A1C1C'],
+  ),
+];
